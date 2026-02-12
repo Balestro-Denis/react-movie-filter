@@ -1,5 +1,5 @@
 import "./App.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const moviesData = [
   { title: "Inception", genre: "Fantascienza" },
@@ -12,11 +12,23 @@ const moviesData = [
 
 function App() {
   const [selectedGenre, setSelectedGenre] = useState("");
+  const [filteredMovies, setFilteredMovies] = useState(moviesData);
+
+  useEffect(() => {
+    if (selectedGenre === "") {
+      setFilteredMovies(moviesData);
+    } else {
+      const filtered = moviesData.filter(
+        (movie) => movie.genre === selectedGenre,
+      );
+      setFilteredMovies(filtered);
+    }
+  }, [selectedGenre]);
 
   return (
-    <div>
-      <h1>Seleziona genere</h1>
-
+    <div className="container">
+      <h1 className="">Movie Filter</h1>
+      <hr />
       <select
         value={selectedGenre}
         onChange={(e) => setSelectedGenre(e.target.value)}>
@@ -26,9 +38,15 @@ function App() {
         <option value="Romantico">Romantico</option>
         <option value="Azione">Azione</option>
       </select>
-
-      <p>Genere selezionato: {selectedGenre}</p>
+      <ul>
+        {filteredMovies.map((movie, index) => (
+          <li key={index}>
+            {movie.title} - {movie.genre}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
+
 export default App;

@@ -1,0 +1,10 @@
+.container {
+  margin: 20px;
+  color: rgb(255, 255, 255);
+  background-image: url(https://img.freepik.com/free-photo/abstract-red-background-vertical-lines-strips_1258-108652.jpg?semt=ais_user_personalization&w=740&q=80);
+  width: 1000px;
+}
+
+.genre {
+  color: white;
+}
